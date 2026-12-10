@@ -266,37 +266,37 @@
     <!-- =====================================================================
          [상단 HUD 바 & 하늘 배너 타이틀]
     ===================================================================== -->
-    <header class="relative z-30 px-3 pt-2 sm:px-5 sm:pt-2.5 flex flex-col gap-1.5 pointer-events-none">
-      <!-- 1줄 슬림 컨트롤 HUD -->
-      <div class="flex items-center justify-between gap-1.5 sm:gap-2 pointer-events-auto">
+    <header class="relative z-30 px-2.5 pt-2 sm:px-5 sm:pt-2.5 flex flex-col gap-1.5 pointer-events-none">
+      <!-- 1줄 슬림 컨트롤 HUD (세로/가로 모두 줄바꿈 유연 대응) -->
+      <div class="flex flex-wrap items-center justify-between gap-1.5 pointer-events-auto">
         <div class="flex items-center gap-1.5">
-          <button onclick="openStageSelector()" class="pixel-btn px-2.5 sm:px-3 py-1 rounded-xl bg-[#FBBF24] text-[#1E293B] font-title text-xs sm:text-sm flex items-center gap-1">
+          <button onclick="openStageSelector()" class="pixel-btn px-2 sm:px-3 py-1 rounded-xl bg-[#FBBF24] text-[#1E293B] font-title text-xs sm:text-sm flex items-center gap-1">
             <span>🗺️</span>
-            <span id="stageNumDisplay">1단계 · 첫걸음 마을 광장</span>
+            <span id="stageNumDisplay" class="truncate max-w-[130px] sm:max-w-none">1단계 · 첫걸음 마을 광장</span>
             <span>▼</span>
           </button>
 
           <!-- 스피드 도전 / 여유 수업 전환 토글 -->
-          <button id="paceModeBtn" onclick="togglePaceMode()" class="pixel-btn px-2.5 py-1 rounded-xl bg-rose-500 text-white font-title text-xs flex items-center gap-1" title="게임 속도 전환">
+          <button id="paceModeBtn" onclick="togglePaceMode()" class="pixel-btn px-2 py-1 rounded-xl bg-rose-500 text-white font-title text-xs flex items-center gap-1" title="게임 속도 전환">
             <span>⚡</span>
             <span id="paceModeLabel">스피드</span>
           </button>
         </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-2">
-          <div class="pixel-box-sm px-2.5 py-1 rounded-xl flex items-center gap-1.5 text-xs font-extrabold">
+        <div class="flex items-center gap-1 sm:gap-2">
+          <div class="pixel-box-sm px-2 py-1 rounded-xl flex items-center gap-1 text-xs font-extrabold">
             <span>🎯</span>
             <span id="stageProgressText">0/3</span>
-            <div class="w-10 sm:w-16 h-2.5 bg-slate-200 rounded-full overflow-hidden border border-[#1E293B]">
+            <div class="w-8 sm:w-16 h-2.5 bg-slate-200 rounded-full overflow-hidden border border-[#1E293B]">
               <div id="stageProgressBar" class="h-full bg-[#22C55E] transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
 
-          <div id="timerBox" class="pixel-box-sm px-2.5 py-1 rounded-xl font-title text-xs sm:text-sm text-[#1E293B] transition-colors">
+          <div id="timerBox" class="pixel-box-sm px-2 py-1 rounded-xl font-title text-xs sm:text-sm text-[#1E293B] transition-colors">
             ⏱️ <span id="timerDisplay">18s</span>
           </div>
 
-          <div id="comboBadge" class="hidden pixel-box-sm px-2.5 py-1 rounded-xl bg-rose-500 text-white font-title text-xs">
+          <div id="comboBadge" class="hidden pixel-box-sm px-2 py-1 rounded-xl bg-rose-500 text-white font-title text-xs">
             🔥 2연속
           </div>
 
@@ -310,20 +310,20 @@
         </div>
       </div>
 
-      <!-- 하늘 배너 타이틀 & 레트로 말풍선 안내 -->
-      <div class="flex flex-row items-center justify-between gap-2 pointer-events-auto">
+      <!-- 하늘 배너 타이틀 & 레트로 말풍선 안내 (세로 화면에서는 위아래 배치, 가로에서는 좌우 배치) -->
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5 sm:gap-2 pointer-events-auto">
         <div class="flex items-center gap-2">
-          <h1 class="font-title text-xl sm:text-2xl text-white" style="text-shadow: 2px 2px 0 #1E293B, -1px -1px 0 #1E293B, 1px -1px 0 #1E293B, -1px 1px 0 #1E293B;">
+          <h1 class="font-title text-lg sm:text-2xl text-white" style="text-shadow: 2px 2px 0 #1E293B, -1px -1px 0 #1E293B, 1px -1px 0 #1E293B, -1px 1px 0 #1E293B;">
             우리 동네 픽셀 놀이터
           </h1>
-          <span class="hidden md:inline-block px-2 py-0.5 rounded bg-[#1E293B] text-[#FACC15] font-title text-[11px]">
+          <span class="px-2 py-0.5 rounded bg-[#1E293B] text-[#FACC15] font-title text-[10px] sm:text-[11px]">
             환경 · 안전 AR 수업
           </span>
         </div>
 
-        <div class="pixel-box-sm rounded-2xl px-2.5 py-1.5 max-w-md flex items-center gap-2">
-          <span class="text-xl robot-float shrink-0">🤖</span>
-          <p id="hudSpeech" class="text-xs font-bold text-[#1E293B] leading-snug">
+        <div class="pixel-box-sm rounded-2xl px-2.5 py-1 sm:py-1.5 w-full sm:w-auto sm:max-w-md flex items-center gap-2">
+          <span class="text-lg sm:text-xl robot-float shrink-0">🤖</span>
+          <p id="hudSpeech" class="text-[11px] sm:text-xs font-bold text-[#1E293B] leading-snug">
             화면 위의 그림을 아래 3개의 알맞은 칸으로 끌어다 놓아보세요!
           </p>
         </div>
@@ -345,40 +345,40 @@
     <!-- =====================================================================
          [하단 3개 분류 도크 & 창작 공방 런처]
     ===================================================================== -->
-    <footer class="relative z-30 px-3 pb-2 sm:px-5 sm:pb-2.5 flex flex-col gap-1.5">
-      <!-- 3가지 분류 영역 (우리 동네 마을 / 깨끗한 분리수거 / 조심할 곳·안전) -->
-      <div class="grid grid-cols-3 gap-2 sm:gap-3 max-w-4xl mx-auto w-full">
-        <div id="bin-treasure" onclick="handleBinTap('treasure')" class="bin-dock pixel-box rounded-2xl py-1 px-2 sm:py-1.5 sm:px-3 flex flex-col items-center justify-center text-center cursor-pointer bg-emerald-50">
-          <div class="flex items-center gap-1">
+    <footer class="relative z-30 px-2.5 pb-2 sm:px-5 sm:pb-2.5 flex flex-col gap-1.5">
+      <!-- 3가지 분류 영역 (세로 모드에서도 글자가 잘리지 않게 반응형 구성) -->
+      <div class="grid grid-cols-3 gap-1.5 sm:gap-3 max-w-4xl mx-auto w-full">
+        <div id="bin-treasure" onclick="handleBinTap('treasure')" class="bin-dock pixel-box rounded-2xl py-1.5 px-1.5 sm:py-1.5 sm:px-3 flex flex-col items-center justify-center text-center cursor-pointer bg-emerald-50">
+          <div class="flex flex-col sm:flex-row items-center gap-0.5 sm:gap-1">
             <span class="text-base sm:text-lg">🏯</span>
-            <span class="font-title text-xs sm:text-sm text-emerald-950">우리 동네 마을</span>
-            <span class="ml-1 px-2 py-0.2 rounded-full bg-emerald-600 text-white font-title text-[10px] sm:text-xs">
+            <span class="font-title text-[11px] sm:text-sm text-emerald-950 leading-tight">우리 동네 마을</span>
+            <span class="sm:ml-1 px-1.5 sm:px-2 py-0.2 rounded-full bg-emerald-600 text-white font-title text-[10px] sm:text-xs">
               <span id="count-treasure">0</span>개
             </span>
           </div>
-          <div class="text-[10px] font-bold text-emerald-700 leading-tight">정자·다리·자연·동물</div>
+          <div class="hidden sm:block text-[10px] font-bold text-emerald-700 leading-tight">정자·다리·자연·동물</div>
         </div>
 
-        <div id="bin-recycle" onclick="handleBinTap('recycle')" class="bin-dock pixel-box rounded-2xl py-1 px-2 sm:py-1.5 sm:px-3 flex flex-col items-center justify-center text-center cursor-pointer bg-sky-50">
-          <div class="flex items-center gap-1">
+        <div id="bin-recycle" onclick="handleBinTap('recycle')" class="bin-dock pixel-box rounded-2xl py-1.5 px-1.5 sm:py-1.5 sm:px-3 flex flex-col items-center justify-center text-center cursor-pointer bg-sky-50">
+          <div class="flex flex-col sm:flex-row items-center gap-0.5 sm:gap-1">
             <span class="text-base sm:text-lg">♻️</span>
-            <span class="font-title text-xs sm:text-sm text-sky-950">깨끗한 분리수거</span>
-            <span class="ml-1 px-2 py-0.2 rounded-full bg-sky-600 text-white font-title text-[10px] sm:text-xs">
+            <span class="font-title text-[11px] sm:text-sm text-sky-950 leading-tight">깨끗한 분리수거</span>
+            <span class="sm:ml-1 px-1.5 sm:px-2 py-0.2 rounded-full bg-sky-600 text-white font-title text-[10px] sm:text-xs">
               <span id="count-recycle">0</span>개
             </span>
           </div>
-          <div class="text-[10px] font-bold text-sky-700 leading-tight">페트병·캔·상자·유리병</div>
+          <div class="hidden sm:block text-[10px] font-bold text-sky-700 leading-tight">페트병·캔·상자·유리병</div>
         </div>
 
-        <div id="bin-safety" onclick="handleBinTap('safety')" class="bin-dock pixel-box rounded-2xl py-1 px-2 sm:py-1.5 sm:px-3 flex flex-col items-center justify-center text-center cursor-pointer bg-amber-50">
-          <div class="flex items-center gap-1">
+        <div id="bin-safety" onclick="handleBinTap('safety')" class="bin-dock pixel-box rounded-2xl py-1.5 px-1.5 sm:py-1.5 sm:px-3 flex flex-col items-center justify-center text-center cursor-pointer bg-amber-50">
+          <div class="flex flex-col sm:flex-row items-center gap-0.5 sm:gap-1">
             <span class="text-base sm:text-lg">⚠️</span>
-            <span class="font-title text-xs sm:text-sm text-amber-950">조심할 곳 · 안전</span>
-            <span class="ml-1 px-2 py-0.2 rounded-full bg-amber-500 text-[#1E293B] font-title text-[10px] sm:text-xs">
+            <span class="font-title text-[11px] sm:text-sm text-amber-950 leading-tight">조심할 곳·안전</span>
+            <span class="sm:ml-1 px-1.5 sm:px-2 py-0.2 rounded-full bg-amber-500 text-[#1E293B] font-title text-[10px] sm:text-xs">
               <span id="count-safety">0</span>개
             </span>
           </div>
-          <div class="text-[10px] font-bold text-amber-700 leading-tight">깨진 유리·공사장·위험</div>
+          <div class="hidden sm:block text-[10px] font-bold text-amber-700 leading-tight">깨진 유리·공사장·위험</div>
         </div>
       </div>
 
@@ -455,24 +455,24 @@
 
       <div class="pixel-box-sm rounded-xl px-2 py-1 flex items-center gap-1 shrink-0">
         <span class="font-title text-xs text-slate-500 px-1">스티커:</span>
-        <button onclick="setSticker('⭐')" data-stk="⭐" class="stk-btn w-8 h-8 rounded-lg bg-white border-2 border-slate-300 text-base">⭐</button>
-        <button onclick="setSticker('🌸')" data-stk="🌸" class="stk-btn w-8 h-8 rounded-lg bg-white border-2 border-slate-300 text-base">🌸</button>
-        <button onclick="setSticker('🦋')" data-stk="🦋" class="stk-btn w-8 h-8 rounded-lg bg-white border-2 border-slate-300 text-base">🦋</button>
-        <button onclick="setSticker('❤️')" data-stk="❤️" class="stk-btn w-8 h-8 rounded-lg bg-white border-2 border-slate-300 text-base">❤️</button>
-        <button onclick="setSticker('☀️')" data-stk="☀️" class="stk-btn w-8 h-8 rounded-lg bg-white border-2 border-slate-300 text-base">☀️</button>
+        <button onclick="setSticker('🌸')" data-stk="🌸" class="stk-btn w-7 h-7 rounded-lg bg-white border-2 border-slate-300 text-sm">🌸</button>
+        <button onclick="setSticker('⭐')" data-stk="⭐" class="stk-btn w-7 h-7 rounded-lg bg-white border-2 border-slate-300 text-sm">⭐</button>
+        <button onclick="setSticker('♻️')" data-stk="♻️" class="stk-btn w-7 h-7 rounded-lg bg-white border-2 border-slate-300 text-sm">♻️</button>
+        <button onclick="setSticker('❤️')" data-stk="❤️" class="stk-btn w-7 h-7 rounded-lg bg-white border-2 border-slate-300 text-sm">❤️</button>
+        <button onclick="setSticker('⚠️')" data-stk="⚠️" class="stk-btn w-7 h-7 rounded-lg bg-white border-2 border-slate-300 text-sm">⚠️</button>
       </div>
     </div>
 
-    <!-- 메인 색칠 작업 공간: 큼직한 정사각형 도화지가 화면 대부분을 차지 -->
+    <!-- 메인 색칠 작업 공간: 가로·세로 어느 화면에서든 정사각형 도화지가 화면 안에 쏙 들어오도록 크기 자동 조절 -->
     <div class="flex-1 flex flex-col md:flex-row items-center justify-center p-2 sm:p-3 gap-2.5 overflow-hidden">
-      <div class="relative h-full max-h-[68vh] sm:max-h-[72vh] aspect-square bg-white rounded-2xl pixel-box overflow-hidden flex items-center justify-center">
+      <div class="relative w-[min(86vw,54vh)] md:w-auto md:h-[68vh] aspect-square bg-white rounded-2xl pixel-box overflow-hidden flex items-center justify-center shrink-0">
         <canvas id="coloringCanvas" width="600" height="600" class="w-full h-full block cursor-crosshair touch-none"></canvas>
         <canvas id="lineArtOverlay" width="600" height="600" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
       </div>
 
-      <!-- 우측 세로 컬러 팔레트 -->
-      <div class="pixel-box rounded-2xl p-2 sm:p-2.5 flex md:flex-col items-center justify-center gap-1.5 shrink-0 overflow-x-auto max-w-full">
-        <div id="colorPaletteList" class="flex md:grid md:grid-cols-2 gap-1.5"></div>
+      <!-- 우측(가로) / 하단(세로) 컬러 팔레트 -->
+      <div class="pixel-box rounded-2xl p-2 sm:p-2.5 flex md:flex-col items-center justify-center gap-1.5 shrink-0 max-w-full">
+        <div id="colorPaletteList" class="grid grid-cols-8 md:grid-cols-2 gap-1.5"></div>
       </div>
     </div>
 
@@ -486,6 +486,67 @@
         <input id="brushSizeInput" type="range" min="6" max="32" value="16" class="w-20 accent-[#1E293B]">
         <button onclick="undoColorCanvas()" class="px-2.5 py-1 rounded-lg bg-amber-100 text-[#1E293B] font-title text-xs">↩ 되돌리기</button>
         <button onclick="resetColorCanvas()" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-title text-xs">초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       [스튜디오 2: 픽셀아트 그리기 (선명한 격자 칸 & 꾸미기/대칭/도안 지원)]
+  ===================================================================== -->
+  <div id="pixelStudio" class="hidden fixed inset-0 z-50 edu-pixel-world flex flex-col">
+    <div class="px-3 py-2 pixel-box border-x-0 border-t-0 flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <button onclick="closeStudios()" class="pixel-btn px-3 py-1.5 rounded-xl bg-white font-title text-xs sm:text-sm text-[#1E293B]">
+        ← 놀이터로
+      </button>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <h2 class="font-title text-sm sm:text-lg text-[#1E293B] hidden lg:block mr-1">👾 픽셀아트 공방</h2>
+        <input id="pixelTitleInput" type="text" maxlength="12" placeholder="작품 이름 (예: 반짝 하트)" class="px-2.5 py-1 rounded-lg bg-white border-2 border-[#1E293B] font-title text-xs sm:text-sm w-36 sm:w-44 text-[#1E293B] focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <select id="pixelCategorySelect" class="px-2 py-1 rounded-lg bg-indigo-50 border-2 border-[#1E293B] font-title text-xs sm:text-sm text-[#1E293B]">
+          <option value="treasure">🏯 우리 동네 마을</option>
+          <option value="recycle">♻️ 깨끗한 분리수거</option>
+          <option value="safety">⚠️ 조심할 곳·안전</option>
+        </select>
+      </div>
+      <button onclick="spawnPixelToAR()" class="pixel-btn px-4 py-1.5 rounded-xl bg-[#818CF8] text-white font-title text-xs sm:text-base">
+        🚀 놀이터 소환!
+      </button>
+    </div>
+
+    <!-- 상단 슬림 설정 리본 (격자 크기 + 꾸미기 + 추천 도안) -->
+    <div class="px-3 pt-2 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 shrink-0">
+      <div class="pixel-box-sm rounded-xl px-2 py-1 flex items-center gap-1">
+        <span class="font-title text-xs text-slate-500 mr-0.5">격자:</span>
+        <button onclick="setPixelGridSize(10)" data-gsize="10" class="gsize-btn px-2 py-1 rounded-lg bg-[#1E293B] text-white font-title text-xs">10×10</button>
+        <button onclick="setPixelGridSize(15)" data-gsize="15" class="gsize-btn px-2 py-1 rounded-lg bg-slate-100 text-[#1E293B] font-title text-xs">15×15</button>
+        <button onclick="setPixelGridSize(20)" data-gsize="20" class="gsize-btn px-2 py-1 rounded-lg bg-slate-100 text-[#1E293B] font-title text-xs">20×20</button>
+      </div>
+
+      <div class="pixel-box-sm rounded-xl px-2 py-1 flex items-center gap-1 overflow-x-auto max-w-full">
+        <span class="font-title text-xs text-slate-500 px-0.5 shrink-0">꾸미기:</span>
+        <button id="mirrorBtn" onclick="togglePixelMirror()" class="px-2 py-1 rounded-md bg-sky-100 text-sky-950 font-title text-xs shrink-0">🪞 대칭: OFF</button>
+        <button onclick="addPixelOutline()" class="px-2 py-1 rounded-md bg-amber-100 text-amber-950 font-title text-xs shrink-0">🖼️ 테두리</button>
+        <button onclick="fillPixelBackground()" class="px-2 py-1 rounded-md bg-emerald-100 text-emerald-950 font-title text-xs shrink-0">🪣 배경채우기</button>
+        <button onclick="addPixelSparkles()" class="px-2 py-1 rounded-md bg-purple-100 text-purple-950 font-title text-xs shrink-0">✨ 반짝이</button>
+        <button onclick="undoPixelGrid()" class="px-2 py-1 rounded-md bg-slate-100 text-[#1E293B] font-title text-xs shrink-0">↩ 되돌리기</button>
+      </div>
+
+      <div class="pixel-box-sm rounded-xl px-2 py-1 flex items-center gap-1 overflow-x-auto max-w-full">
+        <span class="font-title text-xs text-slate-500 px-0.5 shrink-0">도안:</span>
+        <button onclick="loadPixelPreset('heart')" class="px-2 py-1 rounded-md bg-rose-100 text-rose-900 font-title text-xs shrink-0">❤️ 하트</button>
+        <button onclick="loadPixelPreset('tree')" class="px-2 py-1 rounded-md bg-emerald-100 text-emerald-900 font-title text-xs shrink-0">🌲 나무</button>
+        <button onclick="loadPixelPreset('pavilion')" class="px-2 py-1 rounded-md bg-amber-100 text-amber-900 font-title text-xs shrink-0">🏯 정자</button>
+        <button onclick="loadPixelPreset('bottle')" class="px-2 py-1 rounded-md bg-sky-100 text-sky-900 font-title text-xs shrink-0">🧴 페트병</button>
+        <button onclick="loadPixelPreset('warning')" class="px-2 py-1 rounded-md bg-yellow-100 text-yellow-900 font-title text-xs shrink-0">⚠️ 주의</button>
+        <button onclick="clearPixelGrid()" class="px-2 py-1 rounded-md bg-slate-200 text-rose-700 font-title text-xs shrink-0">🧹 비우기</button>
+      </div>
+    </div>
+
+    <!-- 중앙 큼직한 선명한 픽셀 격자판 (가로·세로 어느 화면에서든 정사각형 비율 유지) + 팔레트 -->
+    <div class="flex-1 flex flex-col md:flex-row items-center justify-center p-2.5 sm:p-4 gap-3 overflow-hidden">
+      <div id="pixelGridBoard" class="grid bg-slate-400 p-2 rounded-2xl pixel-box w-[min(86vw,54vh)] md:w-auto md:h-[68vh] aspect-square gap-[2px] shrink-0"></div>
+
+      <div class="pixel-box rounded-2xl p-2 sm:p-2.5 flex md:flex-col items-center justify-center gap-1.5 shrink-0 max-w-full">
+        <div id="pixelPaletteList" class="grid grid-cols-8 md:grid-cols-2 gap-1.5"></div>
       </div>
     </div>
   </div>
@@ -2297,8 +2358,18 @@
     }
 
     /* =====================================================================
-       [10. 초기 부팅]
+       [10. 초기 부팅 & 가로/세로 화면 회전 대응]
     ===================================================================== */
+    window.addEventListener('resize', () => {
+      // 가로↔세로 회전 시 떠다니는 카드가 화면 밖으로 나가지 않도록 안전 범위 안으로 재정렬
+      state.sprites.forEach(sp => {
+        sp.x = Math.min(88, Math.max(12, sp.x));
+        sp.y = Math.min(76, Math.max(18, sp.y));
+        sp.el.style.left = sp.x + '%';
+        sp.el.style.top = sp.y + '%';
+      });
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
       buildPalettes();
       selectColorTemplate('pavilion');
