@@ -334,9 +334,12 @@
          [중앙 AR 스프라이트 유영 레이어]
     ===================================================================== -->
     <main id="spriteLayer" class="relative flex-1 z-20 overflow-hidden">
-      <!-- 카메라 AR 스캔 가이드 프레임 -->
-      <div id="arScanGuideFrame" class="hidden absolute inset-0 m-auto w-56 h-56 sm:w-64 sm:h-64 border-4 border-dashed border-[#FACC15] rounded-3xl pointer-events-none flex items-end justify-center pb-3">
-        <span class="px-2.5 py-1 rounded-lg bg-[#1E293B]/80 text-white font-title text-xs">
+      <!-- 카메라 AR 스캔 가이드 프레임 (터치해도 바로 스캔 가능) -->
+      <div id="arScanGuideFrame" onclick="scanPaperToAR()" class="hidden absolute inset-0 m-auto w-56 h-56 sm:w-64 sm:h-64 border-4 border-dashed border-[#FACC15] rounded-3xl cursor-pointer pointer-events-auto flex flex-col items-center justify-between py-3 bg-black/5">
+        <span class="px-2.5 py-1 rounded-full bg-[#FACC15] text-[#1E293B] font-title text-xs border-2 border-[#1E293B]">
+          📸 터치해서 종이 스캔!
+        </span>
+        <span class="px-2.5 py-1 rounded-lg bg-[#1E293B]/85 text-white font-title text-xs">
           종이 그림을 네모 안에 비춰주세요
         </span>
       </div>
@@ -490,7 +493,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
+    <!-- =====================================================================
        [스튜디오 2: 픽셀아트 그리기 (선명한 격자 칸 & 꾸미기/대칭/도안 지원)]
   ===================================================================== -->
   <div id="pixelStudio" class="hidden fixed inset-0 z-50 edu-pixel-world flex flex-col">
@@ -552,62 +555,30 @@
   </div>
 
   <!-- =====================================================================
-       [스튜디오 2: 픽셀아트 그리기 (선명한 격자 칸 & 꾸미기/대칭/도안 지원)]
+       [종이 그림 스캔 결과 미리보기 & 이름/분류 지정 모달]
   ===================================================================== -->
-  <div id="pixelStudio" class="hidden fixed inset-0 z-50 edu-pixel-world flex flex-col">
-    <div class="px-3 py-2 pixel-box border-x-0 border-t-0 flex flex-wrap items-center justify-between gap-2 shrink-0">
-      <button onclick="closeStudios()" class="pixel-btn px-3 py-1.5 rounded-xl bg-white font-title text-xs sm:text-sm text-[#1E293B]">
-        ← 놀이터로
-      </button>
-      <div class="flex flex-wrap items-center gap-1.5">
-        <h2 class="font-title text-sm sm:text-lg text-[#1E293B] hidden lg:block mr-1">👾 픽셀아트 공방</h2>
-        <input id="pixelTitleInput" type="text" maxlength="12" placeholder="작품 이름 (예: 반짝 하트)" class="px-2.5 py-1 rounded-lg bg-white border-2 border-[#1E293B] font-title text-xs sm:text-sm w-36 sm:w-44 text-[#1E293B] focus:outline-none focus:ring-2 focus:ring-blue-500" />
-        <select id="pixelCategorySelect" class="px-2 py-1 rounded-lg bg-indigo-50 border-2 border-[#1E293B] font-title text-xs sm:text-sm text-[#1E293B]">
+  <div id="scanPreviewModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="pixel-box rounded-3xl max-w-sm w-full p-5 text-center">
+      <div class="inline-block px-2.5 py-0.5 rounded bg-[#1E293B] text-[#FACC15] font-title text-xs">✨ AR 종이 스캔 완료!</div>
+      <h3 class="font-title text-xl text-[#1E293B] mt-1.5">종이 그림이 투명하게 오려졌어요</h3>
+      <div class="my-3 mx-auto w-44 h-44 rounded-2xl border-3 border-[#1E293B] flex items-center justify-center overflow-hidden" style="background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%), linear-gradient(-45deg, #e2e8f0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e2e8f0 75%), linear-gradient(-45deg, transparent 75%, #e2e8f0 75%); background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0;">
+        <img id="scanPreviewImg" alt="스캔된 그림 미리보기" class="w-40 h-40 object-contain" />
+      </div>
+      <div class="flex flex-col gap-2 text-left">
+        <input id="scanTitleInput" type="text" maxlength="12" placeholder="그림 이름 (예: 내가 그린 나무)" class="px-3 py-1.5 rounded-xl bg-white border-2 border-[#1E293B] font-title text-sm text-[#1E293B] w-full" />
+        <select id="scanCategorySelect" class="px-3 py-1.5 rounded-xl bg-amber-50 border-2 border-[#1E293B] font-title text-sm text-[#1E293B] w-full">
           <option value="treasure">🏯 우리 동네 마을</option>
           <option value="recycle">♻️ 깨끗한 분리수거</option>
           <option value="safety">⚠️ 조심할 곳·안전</option>
         </select>
       </div>
-      <button onclick="spawnPixelToAR()" class="pixel-btn px-4 py-1.5 rounded-xl bg-[#818CF8] text-white font-title text-xs sm:text-base">
-        🚀 놀이터 소환!
-      </button>
-    </div>
-
-    <!-- 상단 슬림 설정 리본 (격자 크기 + 꾸미기 + 추천 도안) -->
-    <div class="px-3 pt-2 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 shrink-0">
-      <div class="pixel-box-sm rounded-xl px-2 py-1 flex items-center gap-1">
-        <span class="font-title text-xs text-slate-500 mr-0.5">격자:</span>
-        <button onclick="setPixelGridSize(10)" data-gsize="10" class="gsize-btn px-2 py-1 rounded-lg bg-[#1E293B] text-white font-title text-xs">10×10</button>
-        <button onclick="setPixelGridSize(15)" data-gsize="15" class="gsize-btn px-2 py-1 rounded-lg bg-slate-100 text-[#1E293B] font-title text-xs">15×15</button>
-        <button onclick="setPixelGridSize(20)" data-gsize="20" class="gsize-btn px-2 py-1 rounded-lg bg-slate-100 text-[#1E293B] font-title text-xs">20×20</button>
-      </div>
-
-      <div class="pixel-box-sm rounded-xl px-2 py-1 flex items-center gap-1 overflow-x-auto">
-        <span class="font-title text-xs text-slate-500 px-0.5 shrink-0">꾸미기:</span>
-        <button id="mirrorBtn" onclick="togglePixelMirror()" class="px-2 py-1 rounded-md bg-sky-100 text-sky-950 font-title text-xs shrink-0">🪞 대칭: OFF</button>
-        <button onclick="addPixelOutline()" class="px-2 py-1 rounded-md bg-amber-100 text-amber-950 font-title text-xs shrink-0">🖼️ 테두리</button>
-        <button onclick="fillPixelBackground()" class="px-2 py-1 rounded-md bg-emerald-100 text-emerald-950 font-title text-xs shrink-0">🪣 배경채우기</button>
-        <button onclick="addPixelSparkles()" class="px-2 py-1 rounded-md bg-purple-100 text-purple-950 font-title text-xs shrink-0">✨ 반짝이</button>
-        <button onclick="undoPixelGrid()" class="px-2 py-1 rounded-md bg-slate-100 text-[#1E293B] font-title text-xs shrink-0">↩ 되돌리기</button>
-      </div>
-
-      <div class="pixel-box-sm rounded-xl px-2 py-1 flex items-center gap-1 overflow-x-auto">
-        <span class="font-title text-xs text-slate-500 px-0.5 shrink-0">도안:</span>
-        <button onclick="loadPixelPreset('heart')" class="px-2 py-1 rounded-md bg-rose-100 text-rose-900 font-title text-xs shrink-0">❤️ 하트</button>
-        <button onclick="loadPixelPreset('tree')" class="px-2 py-1 rounded-md bg-emerald-100 text-emerald-900 font-title text-xs shrink-0">🌲 나무</button>
-        <button onclick="loadPixelPreset('pavilion')" class="px-2 py-1 rounded-md bg-amber-100 text-amber-900 font-title text-xs shrink-0">🏯 정자</button>
-        <button onclick="loadPixelPreset('bottle')" class="px-2 py-1 rounded-md bg-sky-100 text-sky-900 font-title text-xs shrink-0">🧴 페트병</button>
-        <button onclick="loadPixelPreset('warning')" class="px-2 py-1 rounded-md bg-yellow-100 text-yellow-900 font-title text-xs shrink-0">⚠️ 주의</button>
-        <button onclick="clearPixelGrid()" class="px-2 py-1 rounded-md bg-slate-200 text-rose-700 font-title text-xs shrink-0">🧹 비우기</button>
-      </div>
-    </div>
-
-    <!-- 중앙 큼직한 선명한 픽셀 격자판 + 우측 팔레트 -->
-    <div class="flex-1 flex flex-col md:flex-row items-center justify-center p-2.5 sm:p-4 gap-3 overflow-hidden">
-      <div id="pixelGridBoard" class="grid bg-slate-400 p-2 rounded-2xl pixel-box h-full max-h-[66vh] sm:max-h-[72vh] aspect-square gap-[2px]"></div>
-
-      <div class="pixel-box rounded-2xl p-2 sm:p-2.5 flex md:flex-col items-center justify-center gap-1.5 shrink-0 overflow-x-auto max-w-full">
-        <div id="pixelPaletteList" class="flex md:grid md:grid-cols-2 gap-1.5"></div>
+      <div class="mt-4 flex gap-2">
+        <button onclick="cancelScanPreview()" class="pixel-btn px-3.5 py-2.5 rounded-xl bg-slate-100 text-[#1E293B] font-title text-sm">
+          🔄 다시 찍기
+        </button>
+        <button onclick="confirmScanToAR()" class="pixel-btn flex-1 py-2.5 rounded-xl bg-[#34D399] text-[#1E293B] font-title text-base">
+          🚀 놀이터 소환!
+        </button>
       </div>
     </div>
   </div>
@@ -2022,6 +1993,8 @@
       }
     }
 
+    let pendingScannedDataUrl = null;
+
     function scanPaperToAR() {
       const world = document.getElementById('arWorld');
       const laser = document.createElement('div');
@@ -2034,21 +2007,95 @@
 
       if (state.cameraActive) {
         const video = document.getElementById('cameraVideo');
+        const guideFrame = document.getElementById('arScanGuideFrame');
+        const vw = video.videoWidth || 640;
+        const vh = video.videoHeight || 480;
+
+        if (!vw || !vh) {
+          setSpeech('카메라 화면을 불러오는 중입니다. 1초 뒤 다시 눌러주세요!');
+          return;
+        }
+
+        // 화면에 표시되는 video(object-cover)와 노란 스캔 네모 프레임의 실제 화면 좌표를 정확히 일치시켜 잘라내기
+        const vRect = video.getBoundingClientRect();
+        const gRect = guideFrame.getBoundingClientRect();
+
+        const scale = Math.max(vRect.width / vw, vRect.height / vh);
+        const renderedW = vw * scale;
+        const renderedH = vh * scale;
+        const offsetX = (vRect.width - renderedW) / 2;
+        const offsetY = (vRect.height - renderedH) / 2;
+
+        const sx = Math.max(0, (gRect.left - vRect.left - offsetX) / scale);
+        const sy = Math.max(0, (gRect.top - vRect.top - offsetY) / scale);
+        const sw = Math.min(vw - sx, gRect.width / scale);
+        const sh = Math.min(vh - sy, gRect.height / scale);
+
         const cap = document.getElementById('captureCanvas');
         cap.width = 360;
         cap.height = 360;
         const ctx = cap.getContext('2d');
-        const vw = video.videoWidth || 640;
-        const vh = video.videoHeight || 480;
-        const side = Math.min(vw, vh) * 0.6;
-        ctx.drawImage(video, (vw - side) / 2, (vh - side) / 2, side, side, 0, 0, 360, 360);
-        const cutUrl = removeWhiteBackground(cap, 185);
-        addSpriteToARWorld(cutUrl, 'treasure', '스캔한 그림');
-        setSpeech('종이 속 그림의 하얀 배경을 지우고 교실 화면에 소환했어요!');
+        ctx.drawImage(video, sx, sy, sw, sh, 0, 0, 360, 360);
+
+        // 교실 조명 그림자를 고려한 스마트 종이 배경 투명화(채도 기반 누끼)
+        pendingScannedDataUrl = removePaperBackgroundSmart(cap);
+        state.isPaused = true;
+        document.getElementById('scanPreviewImg').src = pendingScannedDataUrl;
+        document.getElementById('scanTitleInput').value = '스캔한 내 그림';
+        document.getElementById('scanPreviewModal').classList.remove('hidden');
+        setSpeech('스캔 완료! 그림 이름과 알맞은 분류 칸을 정해 놀이터로 소환하세요.');
       } else {
         spawnWaveItems(1);
         setSpeech('새 그림을 소환했어요! [📷 카메라 AR]을 켜면 종이 그림도 스캔할 수 있어요.');
       }
+    }
+
+    function cancelScanPreview() {
+      pendingScannedDataUrl = null;
+      document.getElementById('scanPreviewModal').classList.add('hidden');
+      state.isPaused = false;
+      setSpeech('노란 네모 안에 종이 그림을 맞추고 다시 [✨ 그림 소환 / 스캔]을 눌러보세요!');
+    }
+
+    function confirmScanToAR() {
+      if (!pendingScannedDataUrl) return;
+      const titleVal = (document.getElementById('scanTitleInput')?.value || '').trim() || '스캔한 그림';
+      const category = document.getElementById('scanCategorySelect')?.value || 'treasure';
+      addSpriteToARWorld(pendingScannedDataUrl, category, titleVal);
+      pendingScannedDataUrl = null;
+      document.getElementById('scanPreviewModal').classList.add('hidden');
+      state.isPaused = false;
+      setSpeech(`[${titleVal}] 그림이 현실 공간 위로 소환되었어요! 알맞은 칸으로 옮겨보세요.`);
+    }
+
+    function removePaperBackgroundSmart(sourceCanvas) {
+      const tmp = document.createElement('canvas');
+      tmp.width = sourceCanvas.width;
+      tmp.height = sourceCanvas.height;
+      const ctx = tmp.getContext('2d');
+      ctx.drawImage(sourceCanvas, 0, 0);
+
+      const img = ctx.getImageData(0, 0, tmp.width, tmp.height);
+      const d = img.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const maxC = Math.max(r, g, b);
+        const minC = Math.min(r, g, b);
+        const diff = maxC - minC; // 색상 채도 차이 (하얀 종이는 그림자가 져도 diff가 작음)
+        const brightness = (r + g + b) / 3;
+
+        // 밝고 무채색인 종이 바탕(그림자 포함)은 투명하게 제거하고, 색연필·사인펜 선은 선명하게 보존
+        if (brightness > 145 && diff < 34) {
+          d[i + 3] = 0;
+        } else {
+          // 그림 선과 색감을 조금 더 또렷하게 보정
+          d[i] = Math.max(0, Math.min(255, (r - 128) * 1.18 + 128));
+          d[i + 1] = Math.max(0, Math.min(255, (g - 128) * 1.18 + 128));
+          d[i + 2] = Math.max(0, Math.min(255, (b - 128) * 1.18 + 128));
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return tmp.toDataURL('image/png');
     }
 
     function removeWhiteBackground(sourceCanvas, threshold = 235) {
