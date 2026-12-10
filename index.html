@@ -231,9 +231,9 @@
     <!-- 3. 옵션 A: SW·AI 놀이터 스타일 픽셀 하늘 배너 & 깔끔한 도트 작업 캔버스 -->
     <div id="eduPixelBackdrop" class="absolute inset-0 z-0 pointer-events-none flex flex-col">
       <!-- 상단 계단형 픽셀 하늘 (도트 태양 & 픽셀 구름 레이어) -->
-      <div class="relative w-full h-[35%] min-h-[185px] max-h-[240px] edu-sky-band overflow-hidden">
+      <div class="relative w-full h-[27%] min-h-[135px] max-h-[175px] edu-sky-band overflow-hidden">
         <!-- 도트 태양 -->
-        <svg class="absolute top-3 right-4 w-12 h-12 sm:w-14 sm:h-14 opacity-95" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <svg class="absolute top-2.5 right-4 w-10 h-10 sm:w-12 sm:h-12 opacity-95" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="5" y="2" width="6" height="12" fill="#FACC15"/>
           <rect x="2" y="5" width="12" height="6" fill="#FACC15"/>
           <rect x="4" y="4" width="8" height="8" fill="#FDE047"/>
@@ -243,17 +243,12 @@
           <rect x="15" y="7" width="1" height="2" fill="#FACC15"/>
         </svg>
         <!-- 픽셀 구름 좌/중/우 -->
-        <svg class="absolute top-14 left-6 w-24 h-12 opacity-90" viewBox="0 0 24 12" shape-rendering="crispEdges">
+        <svg class="absolute top-12 left-6 w-20 h-10 opacity-90" viewBox="0 0 24 12" shape-rendering="crispEdges">
           <rect x="6" y="2" width="10" height="8" fill="#FFFFFF"/>
           <rect x="3" y="5" width="18" height="5" fill="#FFFFFF"/>
           <rect x="2" y="9" width="20" height="2" fill="#E2E8F0"/>
         </svg>
-        <svg class="absolute top-24 left-[42%] hidden md:block w-24 h-12 opacity-80" viewBox="0 0 24 12" shape-rendering="crispEdges">
-          <rect x="7" y="2" width="9" height="8" fill="#FFFFFF"/>
-          <rect x="3" y="5" width="18" height="5" fill="#FFFFFF"/>
-          <rect x="2" y="9" width="20" height="2" fill="#E2E8F0"/>
-        </svg>
-        <svg class="absolute bottom-2 right-12 w-28 h-12 opacity-90" viewBox="0 0 24 12" shape-rendering="crispEdges">
+        <svg class="absolute bottom-2 right-12 w-24 h-10 opacity-90" viewBox="0 0 24 12" shape-rendering="crispEdges">
           <rect x="7" y="2" width="9" height="8" fill="#FFFFFF"/>
           <rect x="3" y="5" width="18" height="5" fill="#FFFFFF"/>
           <rect x="2" y="9" width="20" height="2" fill="#E2E8F0"/>
@@ -271,18 +266,18 @@
     <!-- =====================================================================
          [상단 HUD 바 & 하늘 배너 타이틀]
     ===================================================================== -->
-    <header class="relative z-30 px-3 pt-2.5 sm:px-5 sm:pt-3 flex flex-col gap-2 pointer-events-none">
+    <header class="relative z-30 px-3 pt-2 sm:px-5 sm:pt-2.5 flex flex-col gap-1.5 pointer-events-none">
       <!-- 1줄 슬림 컨트롤 HUD -->
       <div class="flex items-center justify-between gap-1.5 sm:gap-2 pointer-events-auto">
         <div class="flex items-center gap-1.5">
-          <button onclick="openStageSelector()" class="pixel-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#FBBF24] text-[#1E293B] font-title text-xs sm:text-sm flex items-center gap-1">
+          <button onclick="openStageSelector()" class="pixel-btn px-2.5 sm:px-3 py-1 rounded-xl bg-[#FBBF24] text-[#1E293B] font-title text-xs sm:text-sm flex items-center gap-1">
             <span>🗺️</span>
             <span id="stageNumDisplay">1단계 · 첫걸음 마을 광장</span>
             <span>▼</span>
           </button>
 
           <!-- 스피드 도전 / 여유 수업 전환 토글 -->
-          <button id="paceModeBtn" onclick="togglePaceMode()" class="pixel-btn px-2.5 py-1.5 rounded-xl bg-rose-500 text-white font-title text-xs flex items-center gap-1" title="게임 속도 전환">
+          <button id="paceModeBtn" onclick="togglePaceMode()" class="pixel-btn px-2.5 py-1 rounded-xl bg-rose-500 text-white font-title text-xs flex items-center gap-1" title="게임 속도 전환">
             <span>⚡</span>
             <span id="paceModeLabel">스피드</span>
           </button>
@@ -305,30 +300,30 @@
             🔥 2연속
           </div>
 
-          <button id="soundBtn" onclick="toggleSound()" class="pixel-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white flex items-center justify-center text-sm" title="소리 켜기/끄기">
+          <button id="soundBtn" onclick="toggleSound()" class="pixel-btn w-8 h-8 rounded-xl bg-white flex items-center justify-center text-sm" title="소리 켜기/끄기">
             🔇
           </button>
 
-          <button onclick="startWaveStage(state.stage)" class="pixel-btn w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white flex items-center justify-center text-sm" title="현재 단계 다시 시작">
+          <button onclick="startWaveStage(state.stage)" class="pixel-btn w-8 h-8 rounded-xl bg-white flex items-center justify-center text-sm" title="현재 단계 다시 시작">
             🔄
           </button>
         </div>
       </div>
 
       <!-- 하늘 배너 타이틀 & 레트로 말풍선 안내 -->
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mt-0.5 pointer-events-auto">
-        <div>
-          <span class="inline-block px-2 py-0.5 rounded bg-[#1E293B] text-[#FACC15] font-title text-[11px] sm:text-xs">
-            우리 동네 환경 · 안전 AR 체험
-          </span>
-          <h1 class="font-title text-2xl sm:text-3xl text-white mt-0.5" style="text-shadow: 2px 2px 0 #1E293B, -1px -1px 0 #1E293B, 1px -1px 0 #1E293B, -1px 1px 0 #1E293B;">
+      <div class="flex flex-row items-center justify-between gap-2 pointer-events-auto">
+        <div class="flex items-center gap-2">
+          <h1 class="font-title text-xl sm:text-2xl text-white" style="text-shadow: 2px 2px 0 #1E293B, -1px -1px 0 #1E293B, 1px -1px 0 #1E293B, -1px 1px 0 #1E293B;">
             우리 동네 픽셀 놀이터
           </h1>
+          <span class="hidden md:inline-block px-2 py-0.5 rounded bg-[#1E293B] text-[#FACC15] font-title text-[11px]">
+            환경 · 안전 AR 수업
+          </span>
         </div>
 
-        <div class="pixel-box-sm rounded-2xl px-3 py-2 max-w-md flex items-center gap-2.5">
-          <span class="text-2xl robot-float shrink-0">🤖</span>
-          <p id="hudSpeech" class="text-xs sm:text-sm font-bold text-[#1E293B] leading-snug">
+        <div class="pixel-box-sm rounded-2xl px-2.5 py-1.5 max-w-md flex items-center gap-2">
+          <span class="text-xl robot-float shrink-0">🤖</span>
+          <p id="hudSpeech" class="text-xs font-bold text-[#1E293B] leading-snug">
             화면 위의 그림을 아래 3개의 알맞은 칸으로 끌어다 놓아보세요!
           </p>
         </div>
@@ -350,66 +345,72 @@
     <!-- =====================================================================
          [하단 3개 분류 도크 & 창작 공방 런처]
     ===================================================================== -->
-    <footer class="relative z-30 px-3 pb-3 sm:px-5 sm:pb-4 flex flex-col gap-2.5">
+    <footer class="relative z-30 px-3 pb-2 sm:px-5 sm:pb-2.5 flex flex-col gap-1.5">
       <!-- 3가지 분류 영역 (우리 동네 마을 / 깨끗한 분리수거 / 조심할 곳·안전) -->
       <div class="grid grid-cols-3 gap-2 sm:gap-3 max-w-4xl mx-auto w-full">
-        <div id="bin-treasure" onclick="handleBinTap('treasure')" class="bin-dock pixel-box rounded-2xl p-2 sm:p-3 flex flex-col items-center justify-center text-center cursor-pointer bg-emerald-50">
-          <div class="text-xl sm:text-2xl">🏯</div>
-          <div class="font-title text-xs sm:text-base text-emerald-950 mt-0.5">우리 동네 마을</div>
-          <div class="text-[10px] sm:text-xs font-bold text-emerald-700">정자·다리·자연·동물</div>
-          <div class="mt-1 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-title text-xs">
-            <span id="count-treasure">0</span>개
+        <div id="bin-treasure" onclick="handleBinTap('treasure')" class="bin-dock pixel-box rounded-2xl py-1 px-2 sm:py-1.5 sm:px-3 flex flex-col items-center justify-center text-center cursor-pointer bg-emerald-50">
+          <div class="flex items-center gap-1">
+            <span class="text-base sm:text-lg">🏯</span>
+            <span class="font-title text-xs sm:text-sm text-emerald-950">우리 동네 마을</span>
+            <span class="ml-1 px-2 py-0.2 rounded-full bg-emerald-600 text-white font-title text-[10px] sm:text-xs">
+              <span id="count-treasure">0</span>개
+            </span>
           </div>
+          <div class="text-[10px] font-bold text-emerald-700 leading-tight">정자·다리·자연·동물</div>
         </div>
 
-        <div id="bin-recycle" onclick="handleBinTap('recycle')" class="bin-dock pixel-box rounded-2xl p-2 sm:p-3 flex flex-col items-center justify-center text-center cursor-pointer bg-sky-50">
-          <div class="text-xl sm:text-2xl">♻️</div>
-          <div class="font-title text-xs sm:text-base text-sky-950 mt-0.5">깨끗한 분리수거</div>
-          <div class="text-[10px] sm:text-xs font-bold text-sky-700">페트병·캔·상자·유리병</div>
-          <div class="mt-1 px-2.5 py-0.5 rounded-full bg-sky-600 text-white font-title text-xs">
-            <span id="count-recycle">0</span>개
+        <div id="bin-recycle" onclick="handleBinTap('recycle')" class="bin-dock pixel-box rounded-2xl py-1 px-2 sm:py-1.5 sm:px-3 flex flex-col items-center justify-center text-center cursor-pointer bg-sky-50">
+          <div class="flex items-center gap-1">
+            <span class="text-base sm:text-lg">♻️</span>
+            <span class="font-title text-xs sm:text-sm text-sky-950">깨끗한 분리수거</span>
+            <span class="ml-1 px-2 py-0.2 rounded-full bg-sky-600 text-white font-title text-[10px] sm:text-xs">
+              <span id="count-recycle">0</span>개
+            </span>
           </div>
+          <div class="text-[10px] font-bold text-sky-700 leading-tight">페트병·캔·상자·유리병</div>
         </div>
 
-        <div id="bin-safety" onclick="handleBinTap('safety')" class="bin-dock pixel-box rounded-2xl p-2 sm:p-3 flex flex-col items-center justify-center text-center cursor-pointer bg-amber-50">
-          <div class="text-xl sm:text-2xl">⚠️</div>
-          <div class="font-title text-xs sm:text-base text-amber-950 mt-0.5">조심할 곳 · 안전</div>
-          <div class="text-[10px] sm:text-xs font-bold text-amber-700">깨진 유리·공사장·위험</div>
-          <div class="mt-1 px-2.5 py-0.5 rounded-full bg-amber-500 text-[#1E293B] font-title text-xs">
-            <span id="count-safety">0</span>개
+        <div id="bin-safety" onclick="handleBinTap('safety')" class="bin-dock pixel-box rounded-2xl py-1 px-2 sm:py-1.5 sm:px-3 flex flex-col items-center justify-center text-center cursor-pointer bg-amber-50">
+          <div class="flex items-center gap-1">
+            <span class="text-base sm:text-lg">⚠️</span>
+            <span class="font-title text-xs sm:text-sm text-amber-950">조심할 곳 · 안전</span>
+            <span class="ml-1 px-2 py-0.2 rounded-full bg-amber-500 text-[#1E293B] font-title text-[10px] sm:text-xs">
+              <span id="count-safety">0</span>개
+            </span>
           </div>
+          <div class="text-[10px] font-bold text-amber-700 leading-tight">깨진 유리·공사장·위험</div>
         </div>
       </div>
 
       <!-- 하단 창작 공방 & 카메라 AR 플로팅 버튼 바 -->
-      <div class="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto w-full">
-        <button onclick="openStudio('coloring')" class="pixel-btn px-3.5 py-2 rounded-xl bg-[#FDE047] text-[#1E293B] font-title text-xs sm:text-sm flex items-center gap-1.5">
+      <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 max-w-4xl mx-auto w-full">
+        <button onclick="openStudio('coloring')" class="pixel-btn px-3 py-1.5 rounded-xl bg-[#FDE047] text-[#1E293B] font-title text-xs sm:text-sm flex items-center gap-1">
           <span>🎨</span>
           <span>도안 색칠하기</span>
         </button>
 
-        <button onclick="openStudio('pixel')" class="pixel-btn px-3.5 py-2 rounded-xl bg-[#A5B4FC] text-[#1E293B] font-title text-xs sm:text-sm flex items-center gap-1.5">
+        <button onclick="openStudio('pixel')" class="pixel-btn px-3 py-1.5 rounded-xl bg-[#A5B4FC] text-[#1E293B] font-title text-xs sm:text-sm flex items-center gap-1">
           <span>👾</span>
           <span>픽셀아트 그리기</span>
         </button>
 
-        <button onclick="scanPaperToAR()" class="pixel-btn px-3.5 py-2 rounded-xl bg-[#6EE7B7] text-[#1E293B] font-title text-xs sm:text-sm flex items-center gap-1.5">
+        <button onclick="scanPaperToAR()" class="pixel-btn px-3 py-1.5 rounded-xl bg-[#6EE7B7] text-[#1E293B] font-title text-xs sm:text-sm flex items-center gap-1">
           <span>✨</span>
           <span>그림 소환 / 스캔</span>
         </button>
 
-        <button onclick="toggleCameraMode()" class="pixel-btn px-3.5 py-2 rounded-xl bg-white text-[#1E293B] font-title text-xs sm:text-sm flex items-center gap-1.5">
+        <button onclick="toggleCameraMode()" class="pixel-btn px-3 py-1.5 rounded-xl bg-white text-[#1E293B] font-title text-xs sm:text-sm flex items-center gap-1">
           <span>📷</span>
           <span id="cameraBtnLabel">카메라 AR</span>
         </button>
 
-        <button id="switchCamBtn" onclick="switchFacingMode()" class="hidden pixel-btn px-2.5 py-2 rounded-xl bg-slate-100 text-[#1E293B] font-title text-xs">
+        <button id="switchCamBtn" onclick="switchFacingMode()" class="hidden pixel-btn px-2.5 py-1.5 rounded-xl bg-slate-100 text-[#1E293B] font-title text-xs">
           🔁 전환
         </button>
 
-        <button onclick="document.getElementById('bgImageInput').click()" class="pixel-btn px-3 py-2 rounded-xl bg-white text-[#1E293B] font-title text-xs sm:text-sm flex items-center gap-1">
+        <button onclick="document.getElementById('bgImageInput').click()" class="pixel-btn px-3 py-1.5 rounded-xl bg-white text-[#1E293B] font-title text-xs sm:text-sm flex items-center gap-1">
           <span>🖼️</span>
-          <span class="hidden sm:inline">배경 사진</span>
+          <span>배경 사진</span>
         </button>
       </div>
     </footer>
@@ -957,9 +958,9 @@
         }
       }
 
-      picked.forEach(pick => {
+      picked.forEach((pick, idx) => {
         const url = createRichArtCardDataURL(pick.type);
-        addSpriteToARWorld(url, pick.cat, pick.label);
+        addSpriteToARWorld(url, pick.cat, pick.label, idx, picked.length);
       });
     }
 
@@ -1892,8 +1893,27 @@
     }
 
     /* =====================================================================
-       [8. 카메라 AR 모드 & 종이 그림 스캔 누끼]
+       [8. 카메라 AR 모드 & 종이 그림 스캔 누끼 & 커스텀 배경 업로드]
     ===================================================================== */
+    function handleCustomBgUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const customBg = document.getElementById('customBgImage');
+        const backdrop = document.getElementById('eduPixelBackdrop');
+        customBg.src = e.target.result;
+        if (!state.cameraActive) {
+          customBg.classList.remove('hidden');
+          if (backdrop) backdrop.classList.add('hidden');
+        }
+        setSpeech('선생님이 고르신 배경 사진이 놀이터 화면에 적용되었어요!');
+        playTone(659.25, 0.14);
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
     async function toggleCameraMode() {
       const video = document.getElementById('cameraVideo');
       const backdrop = document.getElementById('eduPixelBackdrop');
@@ -1991,7 +2011,7 @@
     /* =====================================================================
        [9. AR 스프라이트 유영 & 3가지 분류 정확 판정]
     ===================================================================== */
-    function addSpriteToARWorld(imageUrl, category, label = '내 그림') {
+    function addSpriteToARWorld(imageUrl, category, label = '내 그림', slotIndex = null, totalSlots = 1) {
       const id = 'sp-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
       const layer = document.getElementById('spriteLayer');
 
@@ -2006,6 +2026,15 @@
           </span>
         </div>
       `;
+      // 카드들이 처음부터 서로 겹치지 않도록 가로 균등 분할 + 지그재그 세로 배치
+      let startX = 18 + Math.random() * 64;
+      let startY = 26 + Math.random() * 46;
+      if (slotIndex !== null && totalSlots > 1) {
+        const usableWidth = 76;
+        const step = usableWidth / totalSlots;
+        startX = 12 + step * slotIndex + step * 0.5;
+        startY = slotIndex % 2 === 0 ? 28 : 62;
+      }
 
       const speedMult = (state.paceMode === 'speed' ? 1.45 : 0.55) + (state.stage - 1) * 0.11;
       const spriteObj = {
@@ -2013,10 +2042,10 @@
         el,
         category,
         label,
-        x: 18 + Math.random() * 64,
-        y: 26 + Math.random() * 38,
-        vx: (Math.random() >= 0.5 ? 1 : -1) * (0.14 + Math.random() * 0.12) * speedMult,
-        vy: (Math.random() >= 0.5 ? 1 : -1) * (0.10 + Math.random() * 0.09) * speedMult,
+        x: startX,
+        y: startY,
+        vx: (slotIndex !== null ? (slotIndex % 2 === 0 ? 1 : -1) : (Math.random() >= 0.5 ? 1 : -1)) * (0.14 + Math.random() * 0.08) * speedMult,
+        vy: (slotIndex !== null ? (slotIndex % 3 === 0 ? 1 : -1) : (Math.random() >= 0.5 ? 1 : -1)) * (0.09 + Math.random() * 0.07) * speedMult,
         isDragging: false
       };
 
@@ -2229,17 +2258,41 @@
     }
 
     function animateSprites() {
-      state.sprites.forEach(sp => {
-        if (sp.isDragging) return;
+      const n = state.sprites.length;
+      for (let i = 0; i < n; i++) {
+        const sp = state.sprites[i];
+        if (sp.isDragging) continue;
+
+        // 카드끼리 서로 겹치지 않도록 부드러운 반발력(충돌 회피) 적용
+        for (let j = i + 1; j < n; j++) {
+          const other = state.sprites[j];
+          if (other.isDragging) continue;
+          const dx = sp.x - other.x;
+          const dy = sp.y - other.y;
+          const dist = Math.hypot(dx, dy);
+          const minDist = 17; // 퍼센트 단위 최소 간격
+          if (dist > 0.1 && dist < minDist) {
+            const push = (minDist - dist) * 0.03;
+            const nx = dx / dist;
+            const ny = dy / dist;
+            sp.x += nx * push;
+            sp.y += ny * push;
+            other.x -= nx * push;
+            other.y -= ny * push;
+          }
+        }
+
         sp.x += sp.vx;
         sp.y += sp.vy;
 
-        if (sp.x < 10 || sp.x > 90) sp.vx *= -1;
-        if (sp.y < 22 || sp.y > 68) sp.vy *= -1;
+        if (sp.x < 10) { sp.x = 10; sp.vx = Math.abs(sp.vx); }
+        if (sp.x > 90) { sp.x = 90; sp.vx = -Math.abs(sp.vx); }
+        if (sp.y < 18) { sp.y = 18; sp.vy = Math.abs(sp.vy); }
+        if (sp.y > 78) { sp.y = 78; sp.vy = -Math.abs(sp.vy); }
 
         sp.el.style.left = sp.x + '%';
         sp.el.style.top = sp.y + '%';
-      });
+      }
       requestAnimationFrame(animateSprites);
     }
 
