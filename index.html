@@ -397,12 +397,7 @@
           <span>픽셀아트 그리기</span>
         </button>
 
-        <button onclick="scanPaperToAR()" class="pixel-btn px-3 py-1.5 rounded-xl bg-[#6EE7B7] text-[#1E293B] font-title text-xs sm:text-sm flex items-center gap-1">
-          <span>✨</span>
-          <span>그림 소환 / 스캔</span>
-        </button>
-
-        <button onclick="toggleCameraMode()" class="pixel-btn px-3 py-1.5 rounded-xl bg-white text-[#1E293B] font-title text-xs sm:text-sm flex items-center gap-1">
+        <button onclick="toggleCameraMode()" class="pixel-btn px-3 py-1.5 rounded-xl bg-[#6EE7B7] text-[#1E293B] font-title text-xs sm:text-sm flex items-center gap-1">
           <span>📷</span>
           <span id="cameraBtnLabel">카메라 AR</span>
         </button>
@@ -2054,7 +2049,7 @@
       pendingScannedDataUrl = null;
       document.getElementById('scanPreviewModal').classList.add('hidden');
       state.isPaused = false;
-      setSpeech('노란 네모 안에 종이 그림을 맞추고 다시 [✨ 그림 소환 / 스캔]을 눌러보세요!');
+      setSpeech('노란 네모 안에 종이 그림을 맞추고 네모 안을 콕 터치해보세요!');
     }
 
     function confirmScanToAR() {
